@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نقشه فین‌تک ایران ۱۴۰۴</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">پی</span>
+          <div>
+            <h1>نقشه فین‌تک ایران ۱۴۰۴</h1>
+            <p>نمای تعاملی گزارش Paykaar Insight با داده‌های سال ۱۴۰۳</p>
+          </div>
+        </div>
+        <nav class="top-actions" aria-label="ناوبری اصلی">
+          <button class="icon-button active" data-view="report" title="نمای گزارش">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+            <span>نمای گزارش</span>
+          </button>
+          <button class="icon-button" data-view="admin" title="پنل مدیریت">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>
+            <span>پنل مدیریت</span>
+          </button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <h2>گزارش را به‌صورت زنده، متحرک و قابل ویرایش ببینید</h2>
+            <p>همه بخش‌ها، شاخص‌های آماری و شرکت‌های استخراج‌شده از گزارش در یک داشبورد RTL جمع شده‌اند. تغییرات پنل مدیریت روی همین مرورگر ذخیره می‌شود.</p>
+          </div>
+          <div class="hero-stats" id="heroStats"></div>
+        </section>
+
+        <section class="workspace">
+          <aside class="section-rail">
+            <div class="rail-head">
+              <strong>دسته‌بندی‌ها</strong>
+              <span id="sectionCount"></span>
+            </div>
+            <div id="sectionNav" class="section-nav"></div>
+          </aside>
+
+          <div class="content-column">
+            <section class="analytics-strip">
+              <div class="chart-panel wide">
+                <div class="panel-title">
+                  <h3>شاخص اندازه بازار</h3>
+                  <span>بزرگ‌ترین مقدار عددی هر بخش</span>
+                </div>
+                <div id="barChart" class="bar-chart"></div>
+              </div>
+              <div class="chart-panel">
+                <div class="panel-title">
+                  <h3>ترکیب شرکت‌ها</h3>
+                  <span>سهم هر صنعت از کل فهرست</span>
+                </div>
+                <div id="radialChart" class="radial-chart"></div>
+              </div>
+            </section>
+
+            <section class="control-row">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24"><path d="m21 21-5.2-5.2M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z"/></svg>
+                <input id="searchInput" type="search" placeholder="جست‌وجوی بخش یا شرکت" />
+              </label>
+              <div class="segmented" role="tablist" aria-label="فیلتر نمایش">
+                <button class="selected" data-filter="all">همه</button>
+                <button data-filter="large">پرشرکت</button>
+                <button data-filter="metrics">دارای شاخص</button>
+              </div>
+            </section>
+
+            <section id="sectionsGrid" class="sections-grid" aria-live="polite"></section>
+          </div>
+
+          <aside class="admin-panel" id="adminPanel">
+            <div class="panel-title">
+              <h3>پنل مدیریت</h3>
+              <span>افزودن یا حذف شرکت‌ها</span>
+            </div>
+            <form id="companyForm" class="admin-form">
+              <label>
+                <span>بخش</span>
+                <select id="sectionSelect"></select>
+              </label>
+              <label>
+                <span>زیربخش</span>
+                <input id="subgroupInput" type="text" placeholder="مثلاً جامع یا بتابانک" />
+              </label>
+              <label>
+                <span>نام شرکت</span>
+                <input id="companyInput" type="text" placeholder="نام شرکت جدید" required />
+              </label>
+              <button type="submit" class="primary-action">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                افزودن شرکت
+              </button>
+            </form>
+            <div class="admin-tools">
+              <button id="resetData" class="ghost-action">بازگردانی داده اولیه</button>
+              <span id="saveState">ذخیره محلی فعال است</span>
+            </div>
+            <div id="adminList" class="admin-list"></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
