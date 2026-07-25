@@ -1,40 +1,32 @@
-# Paykaar Insight FinTech Landscape
+# PayKaar Insight FinTech Landscape
 
-An interactive Persian RTL web dashboard for exploring the Iran FinTech 2025 landscape data, based on 1403 metrics.
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="PayKaar Insight FinTech Landscape: Persian RTL explorer for Iran FinTech 2025 data">
+</p>
 
-## Features
+An interactive Persian RTL explorer for the Iran FinTech 2025 landscape. It turns the report's 1403 data into a browsable map of categories, subgroups, and companies—without requiring a backend or build step.
 
-- Persian RTL interface
-- Report overview with animated charts
-- Section cards for fintech categories
-- Company lists grouped by industry and subgroup
-- Local admin panel for adding and removing companies
-- Browser-local persistence with `localStorage`
-- Responsive desktop and mobile layout
-- Static deployment friendly: no build step required
+## Explore the landscape
 
-## Usage
+- Browse the report overview and category cards.
+- Inspect companies by industry and subgroup.
+- Use the responsive interface on desktop or mobile.
+- Open the local admin panel to maintain a browser-specific copy of the data.
 
-Open `index.html` in a browser.
+## Run it
 
-The project is fully static and does not require a backend or package installation.
+Open [`index.html`](index.html) in a browser. The project is fully static; no package installation or server is required.
 
-## Admin Panel
+## Local administration
 
-Use the `پنل مدیریت` button in the header to:
+Choose `پنل مدیریت` in the header to select a report section, add or remove a company, create or use a subgroup, or reset the local dataset to the original extracted report data.
 
-- choose a report section
-- add a company
-- optionally create or use a subgroup
-- remove existing companies
-- reset data to the initial extracted report dataset
+Changes are stored only in the current browser through `localStorage`. They do not alter the repository or a shared backend.
 
-All admin changes are stored locally in the current browser.
+## Data note
 
-## Data Note
-
-The initial dataset was extracted from an Iran FinTech 2025 landscape report. Key indicators refer to year 1403.
+The initial dataset was extracted from an Iran FinTech 2025 landscape report. Key indicators refer to the year 1403.
 
 ## License
 
-MIT
+[MIT](LICENSE)
